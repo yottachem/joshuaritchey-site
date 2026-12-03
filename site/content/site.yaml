@@ -135,8 +135,9 @@ ai_at_work:
     - name: AI at work
       href: ai.html
       body: >-
-        Rules decide, AI drafts, a person approves. The three lanes, the guardrails I hold AI to, and one
-        product change followed from a customer call to the leadership brief.
+        Rules decide, AI drafts, a person approves. The three lanes, the operating model that moves work
+        between them, the guardrails I hold AI to, and one product change followed from a customer call to
+        the leadership brief.
     - name: Operating Cadence
       href: cadence.html
       body: >-

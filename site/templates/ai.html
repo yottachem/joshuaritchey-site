@@ -67,6 +67,27 @@
 #example.js .steps { min-height: 10em; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .fl-seg, .node, .node .halo { transition: none; } }
 
+/* operating-model loop: six stages, tap one for its caption (all captions without JS) */
+.om { display: block; width: 100%; max-width: 560px; height: auto; margin: 18px 0 4px; overflow: visible; }
+.om-seg { stroke: color-mix(in srgb, var(--muted) 55%, var(--rule)); stroke-width: 1.5; fill: none; transition: stroke .2s; }
+.om-seg.done { stroke: var(--beam); }
+.om-tip { fill: color-mix(in srgb, var(--muted) 55%, var(--rule)); transition: fill .2s; }
+.om-tip.done { fill: var(--beam); }
+.om-name { font: 500 9px var(--font-data); letter-spacing: .1em; fill: var(--muted); transition: fill .2s; }
+.node.on .om-name { fill: var(--ink); }
+.om-loop { font: 400 9px var(--font-data); letter-spacing: .06em; fill: var(--muted); }
+.om-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.om-list li { padding-block: 8px; }
+.om-list h3 { font-size: 19px; margin: 6px 0 4px; }
+.om-list p { margin: 0; font-size: 15px; color: var(--muted); max-width: 64ch; }
+.om-list li.ai p { color: var(--ink); }
+.om-hint { display: none; }
+#model.js .om-hint { display: block; }
+#model.js .om-list li { display: none; }
+#model.js .om-list li.on { display: block; }
+#model.js .om-list { min-height: 7.5em; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .om-seg, .om-tip, .om-name { transition: none; } }
+
 .more-d { margin: 6px 0 0; }
 .more-d summary { cursor: pointer; font: 500 12.5px var(--font-data); color: var(--accent); list-style: none; }
 .more-d summary::-webkit-details-marker { display: none; }
@@ -105,6 +126,65 @@
       </div>
       {% endfor %}
     </div>
+  </div>
+</section>
+
+<section class="sec" id="model">
+  <div class="label">Operating model<span>One loop</span></div>
+  <div>
+    <h2>{{ ai.model.title }}</h2>
+    <p class="body">{{ ai.model.intro | rich }}</p>
+    {% set st = ai.model.stages %}
+    <svg class="om" viewBox="0 0 360 100" role="group" aria-label="The operating model: {{ st | map(attribute='name') | join(', ') }}, then back to the start">
+      <path class="om-seg" data-i="{{ st | length }}" d="M330 52 C330 6, 30 6, 30 50"/>
+      <path class="om-tip" data-i="{{ st | length }}" d="M26.5 45 L30 52 L33.5 45 Z"/>
+      <text class="om-loop" x="180" y="30" text-anchor="middle">{{ ai.model.loop | upper }}</text>
+      {% for x in st %}{% if not loop.last %}{% set cx = 30 + loop.index0 * 60 %}
+      <path class="om-seg" data-i="{{ loop.index }}" d="M{{ cx + 11 }} 64 H{{ cx + 47 }}"/>
+      <path class="om-tip" data-i="{{ loop.index }}" d="M{{ cx + 46 }} 60.5 L{{ cx + 52 }} 64 L{{ cx + 46 }} 67.5 Z"/>
+      {% endif %}{% endfor %}
+      {% for x in st %}{% set cx = 30 + loop.index0 * 60 %}
+      <g class="node" data-i="{{ loop.index0 }}" transform="translate({{ cx }} 64)" tabindex="0" role="button" aria-label="{{ x.name }}, {{ lane_names[x.lane] }}">
+        <circle class="halo" r="12"/>
+        {% if x.lane == "rules" %}<rect class="sh rules" x="-6" y="-6" width="12" height="12"/>
+        {% elif x.lane == "ai" %}<circle class="sh ai" r="7"/>
+        {% else %}<rect class="sh person" x="-5" y="-5" width="10" height="10" transform="rotate(45)"/>{% endif %}
+        <text class="om-name" y="26" text-anchor="middle">{{ x.name | upper }}</text>
+      </g>
+      {% endfor %}
+    </svg>
+    <p class="note om-hint">Tap a step to see what happens there.</p>
+    <ol class="om-list">
+      {% for x in st %}
+      <li class="{{ x.lane }}">
+        <span class="chip"><i class="mk {{ x.lane }}" aria-hidden="true"></i>{{ lane_names[x.lane] }}</span>
+        <h3>{{ x.name }}</h3>
+        <p>{{ x.body | rich }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <script>
+    (function () {
+      var sec = document.getElementById("model"); if (!sec) return;
+      var items = sec.querySelectorAll(".om-list li"), nodes = sec.querySelectorAll(".node"),
+          marks = sec.querySelectorAll(".om-seg, .om-tip"), n = items.length, cur = 0;
+      function go(i) {
+        cur = (i + n) % n;
+        items.forEach(function (li, k) { li.classList.toggle("on", k === cur); });
+        nodes.forEach(function (g, k) { g.classList.toggle("on", k === cur); g.setAttribute("aria-pressed", k === cur); });
+        marks.forEach(function (p) { var d = +p.getAttribute("data-i"); p.classList.toggle("done", d <= cur || (d === n && cur === n - 1)); });
+      }
+      sec.classList.add("js");
+      nodes.forEach(function (g, k) {
+        g.addEventListener("click", function () { go(k); });
+        g.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(k); }
+          else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); nodes[cur].focus(); }
+        });
+      });
+      go(0);
+    })();
+    </script>
   </div>
 </section>
 
@@ -186,7 +266,8 @@
 </section>
 
 <section class="sec" id="guardrails">
-  <div class="label">Guardrails<span>Five rules</span></div>
+  {% set words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"] %}
+  <div class="label">Guardrails<span>{{ words[ai.guardrails["items"] | length] }} rules</span></div>
   <div>
     <h2>{{ ai.guardrails.title }}</h2>
     <ol class="rules-list">

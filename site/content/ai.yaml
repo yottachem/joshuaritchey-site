@@ -5,8 +5,9 @@
 
 title: Rules decide. AI drafts. A person approves.
 lede: >-
-  How I put AI to work in an R&D organization: what AI drafts, what it **never** decides, and
-  one product change followed from a customer call to the leadership brief.
+  How I put AI to work in an R&D organization: what AI drafts, what it **never** decides, the operating
+  model that moves work from the draft to a decision, and one product change followed from a customer
+  call to the leadership brief.
 
 lanes:
   intro: >-
@@ -34,6 +35,42 @@ lanes:
       body: >-
         A person accepts a risk, makes the gate call, and sends anything that leaves the team. The record
         keeps who decided and why.
+
+model:
+  title: The operating model around the draft
+  intro: >-
+    AI does **one** step of six. The operating model around it starts each workflow, routes the draft to
+    the person who approves it, tells the people it affects, and keeps the record.
+  stages:
+    - name: Trigger
+      lane: rules
+      body: >-
+        A schedule or an event starts the workflow: the weekly brief is due, a requirement changes, or a
+        risk crosses its threshold.
+    - name: Route
+      lane: rules
+      body: >-
+        Rules pick the workflow, gather the records it touches, and name the one person who approves.
+    - name: Draft
+      lane: ai
+      body: >-
+        AI turns the notes and records into a proposal and places it, with its evidence, in that person's
+        review queue.
+    - name: Approve
+      lane: person
+      body: >-
+        The approver accepts, edits, or rejects the proposal. Nothing is written until they do.
+    - name: Notify
+      lane: rules
+      body: >-
+        The owners of every linked design, test, and action hear about the change. A note to a customer
+        waits for a person to send it.
+    - name: Record
+      lane: rules
+      body: >-
+        The decision, its approver, and the reason go into an append-only log, and the next cycle starts
+        from it.
+  loop: The next cycle reads the record
 
 example:
   title: One change, from a customer call to the brief
@@ -88,6 +125,10 @@ guardrails:
   items:
     - lead: AI writes proposals, never records.
       body: Every change passes through a review file that a person accepts.
+    - lead: Every approval has one named owner and a due date.
+      body: A proposal with no approver is flagged for review, not applied.
+    - lead: Escalation is a rule, not a judgment call.
+      body: A risk that enters [[high]] or [[critical]] escalates on its own. Nobody has to decide to raise it.
     - lead: Nothing leaves the team until a person sends it.
       body: AI drafts the customer note. A person reads it and sends it.
     - lead: Decisions are append-only.
@@ -101,6 +142,8 @@ payoff:
   title: What a leadership team gets
   items:
     - Review time goes to the calls only people can make.
+    - Approvals wait in one queue with the evidence attached, so nobody chases a sign-off.
+    - People hear about the changes that touch their work, not every change.
     - Status comes from the records, so the weekly meeting starts at the decisions.
     - The reasons outlast turnover, because the decision log says what changed and why.
     - New people learn how the team decides by reading the rules.
