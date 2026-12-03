@@ -38,6 +38,7 @@
 }
 
 .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
+.cap:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .cap { border-top: 2px solid var(--ink); padding-top: 14px; }
 .cap p { margin: 10px 0 12px; }
 
@@ -152,7 +153,7 @@
 </section>
 
 <section class="sec">
-  <div class="label">Track record<span>{{ career.roles | length }} roles</span></div>
+  <div class="label">Career<span>{{ career.roles | length }} roles</span></div>
   <div>
     <div class="tl" style="--cols: {{ tl.cols }}">
       {% for row in tl.rows %}{% set r = row.role %}

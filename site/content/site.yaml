@@ -22,8 +22,8 @@ hero:
   # patents (one tick per patent grouped by family, counted from career.yaml, so big/label come from there).
   tiles:
     - {dim: Teams, big: "2 → 25", mark: team, label: "technical staff, most hired after the $40MM Series A", source: "NanoMosaic · 2019–2024"}
-    - {dim: Launch, big: "18 months", mark: span, label: "Tessie; beta partner became a paid customer", source: "NanoMosaic · 2019–2024"}
-    - {dim: Turnaround, big: "R&D 100", mark: shrink, label: "Atlas: reliability restored; patch cycles months to days", source: "Nirrin Technologies · 2025"}
+    - {dim: Speed, big: "18 months", mark: span, label: "Tessie; beta partner became a paid customer", source: "NanoMosaic · 2019–2024"}
+    - {dim: Turnaround, big: "Days", mark: shrink, label: "Atlas software patch cycles, down from months; field reliability restored", source: "Nirrin Technologies · 2025"}
     - {dim: Invention, mark: patents, source: "Bio-Rad · E Ink · NanoMosaic · Illinois"}
 
 # Each body's first sentence shows on About; the rest opens under "More". Every sentence must
@@ -31,34 +31,38 @@ hero:
 capabilities:
   - title: Building and leading technical organizations
     body: >-
-      I build lean technical organizations, develop the people in them, and carry their strategy to the
-      board. On NanoMosaic's founding leadership team I grew the technical organization from 2 to 25, most
-      of it after the Series A. I hired in step with product milestones, brought software in-house as the
-      team matured, and built a layer of group leads from within. I led board, investor, and partner
-      communication on technical strategy and contributed to the $40MM Series A. At Nirrin I led a
-      seven-person mechanical, electrical, and software team and introduced the rapid prototyping, parallel
-      workstreams, and program structure that shortened its development cycles.
-    proof: group leads developed from within · board and investor communication
-  - title: Taking products to market
+      I build technical organizations, develop the people in them, and carry their strategy to the board.
+      On NanoMosaic's founding leadership team I grew the technical organization from 2 to 25, most of it
+      after the Series A. I hired in step with product milestones, brought software in-house as the team
+      matured, and built a layer of group leads from within. I led board, investor, and partner
+      communication on technical strategy and contributed to the $40MM Series A.
+    proof: 2 → 25 technical staff · group leads developed from within · $40MM Series A
+  - title: From concept to paying customers
     body: >-
-      I lead the teams that take products from concept to paying customers. At NanoMosaic I led the team
-      that took Tessie, a photonic protein-quantitation instrument, from concept to beta in 18 months. I
-      was the primary technical contact for its early-access customers, and one beta partner became a paid
-      customer. I also built a revenue-generating assay services program from zero. At Nirrin I led
-      product development for Atlas, a scanning-laser NIR platform for bioprocess analytics. I deferred a
-      costly safety-certification push until the design was stable, put the team on the engineering that
-      restored reliable field performance, and brought manufacturing and supply chain in-house to lower
-      production cost.
-    proof: assay services program built to revenue · Atlas manufacturing and supply chain brought in-house
+      At NanoMosaic I led the team that took Tessie, a photonic protein-quantitation instrument, from
+      concept to beta in 18 months. I was the primary technical contact for its early-access customers, and
+      one beta partner became a paid customer. I also built a revenue-generating assay services program
+      from zero.
+    proof: beta partner converted to a paid customer · assay services program built to revenue
+  - title: Turning around a product in the field
+    body: >-
+      At Nirrin I led product development for Atlas, a scanning-laser NIR platform for bioprocess
+      analytics, and restored its reliability and field performance. I deferred a costly
+      safety-certification push until the design was stable and put the team on the engineering that fixed
+      it. I led a seven-person mechanical, electrical, and software team and introduced rapid prototyping,
+      parallel workstreams, and CI/CD that cut software patch cycles from months to days. I brought
+      manufacturing and supply chain in-house to lower production cost.
+    proof: software patch cycles months to days · manufacturing and supply chain brought in-house
   - title: Deep technical foundation
     body: >-
-      My base is materials chemistry, and I work fluently across optics, electronics, software, and assay
-      biology. That depth lets me make sound technical calls quickly and spot risk early. As CTO at
-      NanoMosaic I set the next-generation sensing architecture, moving sensing to a new substrate that the
-      team built and demonstrated, for rapid sampling and higher multiplexing from small sample volumes.
-      The range runs from electrophoretic display materials at E Ink, to microfluidic surfaces and FRET dye
-      systems at Bio-Rad, to Ulva-based bioplastics for carbon removal today.
-    proof: Ph.D., Materials Chemistry, UIUC
+      My base is materials chemistry, and I work fluently across optics, spectroscopy, electronics,
+      software, and assay biology. As CTO at NanoMosaic I set the next-generation sensing architecture,
+      moving sensing to a new substrate that the team built and demonstrated, for rapid sampling and higher
+      multiplexing from small sample volumes. The range runs from display materials at E Ink and
+      microfluidic surfaces and FRET dyes at Bio-Rad, through LSPR sensing at Exosome Diagnostics, photonic
+      protein quantitation at NanoMosaic, and NIR spectroscopy at Nirrin, to Ulva-based bioplastics for
+      carbon removal today.
+    proof: 14 issued US patents · Ph.D., Materials Chemistry, UIUC
   - title: Advisory
     body: >-
       For startups and investors: technical diligence on tools, diagnostics, and materials companies;
@@ -66,7 +70,7 @@ capabilities:
       practical AI tooling for small R&D teams. I have offered this work through JAR Consulting since 2019.
       At Nonlinear CDR I took the founder's plan to build growth tanks from the company's own bioplastic,
       tested it against the engineering constraints, and defined the technical path to scale.
-    proof: Principal, JAR Consulting · Technical Advisor, Nonlinear CDR · fractional and project engagements
+    proof: Technical Advisor, Nonlinear CDR · technical diligence for financing and M&A at NanoMosaic
 
 data_tools:
   intro: Side projects built with Python and AI coding tools. Code and data are public.
@@ -74,7 +78,7 @@ data_tools:
   # Newest first within a group. Each item needs a group id from the list below.
   groups:
     - id: executive
-      name: Executive tools
+      name: Funding and grants
     - id: trackers
       name: Market trackers
     - id: references
@@ -140,5 +144,5 @@ ai_at_work:
         with an example weekly brief and who does what in each.
 
 contact:
-  heading: Contact
+  heading: Get in touch
   body: I welcome conversations about R&D and product leadership, advisory work, and technical collaboration in instruments, diagnostics, and advanced materials.

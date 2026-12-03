@@ -6,7 +6,7 @@
 title: Operating Cadence
 headline: Seven leadership workflows for a small product team.
 lede: >-
-  Each one turns the records a team already keeps into the decisions leaders need, on a fixed rhythm. In
+  Each one turns the records a team keeps into the decisions leaders need, on a fixed rhythm. In
   every step, rules decide what can be computed, AI drafts, and a person approves.
 note: >-
   The example company, Quillfield Diagnostics, is fictional. It makes a near-patient molecular testing
@@ -36,7 +36,7 @@ brief:
     - {name: QF-1 cartridge, status: red, reason: "Pricing margin depends on cartridge cost, newly [[high]] this week. Three more [[high]] risks, including a single molder, and the action to send first parts to a second molder is overdue."}
     - {name: QF-1 analyzer, status: amber, reason: "The thermal block risk is [[high]], and thermal control is 1 short for the next gate."}
   close: >-
-    Nothing on this page was typed for the meeting. It comes from the week's records, so the meeting
+    Nothing on this page was assembled for the meeting. It comes from the week's records, so the meeting
     starts at the decisions.
 
 workflows:
@@ -122,7 +122,7 @@ connect:
   more: The full walk-through, step by step
 
 trust:
-  title: Built to be trusted
+  title: Why the records can be trusted
   items:
     - lead: Plain files, no platform.
       body: Records live as text files in a version-controlled repository. Every change has an author and a date.

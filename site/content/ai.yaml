@@ -5,7 +5,7 @@
 
 title: Rules decide. AI drafts. A person approves.
 lede: >-
-  How I put AI to work in an R&D organization: the calls it gets to make, the ones it **never** makes, and
+  How I put AI to work in an R&D organization: what AI drafts, what it **never** decides, and
   one product change followed from a customer call to the leadership brief.
 
 lanes:
@@ -75,7 +75,7 @@ example:
         sends it.
     - lane: rules
       date: 5 Mar
-      title: The brief says what it means
+      title: The brief rates the analyzer amber, with reasons
       body: >-
         The weekly brief rates the analyzer [[amber]], with two reasons: the thermal risk is high, and thermal
         control is short for the next gate. Each reason opens to its owner and due date.
@@ -84,7 +84,7 @@ example:
     visible, and a person made **each** call that mattered.
 
 guardrails:
-  title: The rules I hold AI to
+  title: The guardrails
   items:
     - lead: AI writes proposals, never records.
       body: Every change passes through a review file that a person accepts.
@@ -110,8 +110,8 @@ practice:
   body: >-
     I run my own work through an AI assistant set up on the same split. It drafts my email and calendar
     changes, and nothing reaches another person until I say **send**. Decisions go into an append-only log
-    with the reasoning. The data tools on this site were built the same way, with Python and AI coding
-    tools, and with the rules and sources written down first.
+    with the reasoning. The data tools on this site were built with Python and AI coding tools, with the
+    rules and sources written down first.
 
 kit:
   title: Seven workflows, one split
