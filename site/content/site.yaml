@@ -85,6 +85,11 @@ data_tools:
       body: When to use each of 39 additive manufacturing processes, rated on a published rubric with sourced price and size bands, plus a process picker, materials explorer, cost calculator, and practitioner notes.
       site: https://yottachem.github.io/am-process-atlas/
       code: https://github.com/yottachem/am-process-atlas
+    - name: Therapeutics Pipeline Tracker
+      group: trackers
+      body: Which tests each kind of therapeutic needs, drug type by drug type, from registry trials, FDA approvals, NIH grants, and milestone news, with the products that run each test cited. Every figure is accuracy-checked and withheld where it falls short. Refreshed monthly.
+      site: https://yottachem.github.io/therapeutics-pipeline-tracker/
+      code: https://github.com/yottachem/therapeutics-pipeline-tracker
     - name: AI-Made Materials
       group: trackers
       body: Materials made with AI or machine learning, graded by the evidence behind each one, from peer-reviewed paper to company claim, and set beside the best existing material. Every figure linked to its source. Updated weekly.
