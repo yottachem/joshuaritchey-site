@@ -6,12 +6,14 @@
 title: Operating Cadence
 headline: Seven leadership workflows for a small product team.
 lede: >-
-  Each one turns the records a team keeps into the decisions leaders need, on a fixed rhythm. In
-  every step, rules decide what can be computed, AI drafts, and a person approves.
+  Each one turns the records a team keeps into the decisions leaders need, on a fixed rhythm. All seven
+  run the same operating model: a schedule or an event starts it, rules decide what can be computed, AI
+  drafts, one named person approves, and the record feeds the next cycle.
 note: >-
   The example company, Quillfield Diagnostics, is fictional. It makes a near-patient molecular testing
   system, an analyzer and a single-use cartridge, run as two programs in one quarter.
 
+rhythm_intro: What starts each workflow, the calendar or a change in the records.
 rhythm:
   - group: On a schedule
     items:
@@ -41,24 +43,24 @@ brief:
 
 workflows:
   title: The seven workflows
-  intro: Each row shows who does what. The **person** column is where judgment stays.
+  intro: Each row shows who does what. The **person** column names who approves, and it is where judgment stays.
   items:
     - num: 1
       name: Requirements
       when: Per product, then on change
       question: Are we building the right thing, and can we prove it?
       rules: Flags vague targets. When a requirement changes, flags every design and test built to the old version for [[re-check]].
-      ai: Drafts needs and requirements from interviews or an existing PRD.
-      person: Approves each requirement and its target.
-      builds: MRD and PRD, House of Quality, updated with jobs to be done and live traceability.
+      ai: Drafts needs and requirements from customer interviews or an existing requirements document.
+      person: The head of product approves each requirement and its target. The CEO approves a change.
+      builds: Market and product requirements documents, updated with jobs to be done and live links from each requirement to its tests.
       replaces: A requirements spreadsheet reconciled by hand before each design review.
     - num: 2
       name: Meeting to decisions
       when: Every meeting
       question: What did we decide, who owns what, and what changed?
       rules: Writes every record or none, and refuses edits to a committed decision.
-      ai: Reads the notes into proposed decisions, actions, and risks, and drafts follow-ups.
-      person: Reviews the proposal **before** anything is written.
+      ai: Reads the notes into proposed decisions, actions, and risks, and drafts follow-ups and reminders for overdue actions.
+      person: The head of product reviews the proposal **before** anything is written, and sends the follow-ups.
       builds: Design review minutes and action registers, updated with decision records.
       replaces: Minutes that recorded the discussion but not the decision.
     - num: 3
@@ -67,17 +69,17 @@ workflows:
       question: Is this program ready for its next gate?
       rules: The weakest criterion sets readiness. Flags thin or stale evidence.
       ai: Proposes a score per criterion, citing the evidence.
-      person: Sets each score and makes the go, kill, hold, or recycle call.
-      builds: Stage-Gate and technology readiness levels, updated with Agile-Stage-Gate hybrids.
+      person: The head of hardware sets each score. The head of product makes the go, hold, rework, or stop call.
+      builds: Stage-Gate reviews and technology readiness levels, updated with short agile cycles between gates.
       replaces: Gate packs assembled the week before, scored from memory.
     - num: 4
       name: Risk register
       when: Continuous
       question: What could stop us, and is it getting worse?
-      rules: Proposes a risk for each readiness gap, then tiers, trends, and escalates it to [[high]] or [[critical]].
-      ai: Writes the description and a first response, and runs a pre-mortem at each gate.
-      person: Confirms, scores, and assigns each risk.
-      builds: The risk matrix and FMEA, updated with pre-mortems and cost of delay.
+      rules: Proposes a risk for each shortfall against a gate, and escalates it to the weekly brief when it reaches [[high]] or [[critical]].
+      ai: Writes the description and a first response, and at each gate asks how the program could fail.
+      person: A named owner confirms, scores, and takes each risk.
+      builds: The risk matrix and failure mode analysis, updated with pre-mortems and the cost of delay.
       replaces: A risk log reviewed once a quarter, where nothing moved.
     - num: 5
       name: Weekly brief
@@ -85,17 +87,17 @@ workflows:
       question: What changed, what is at risk, and what do I need?
       rules: Sets each program [[red]], [[amber]], or [[green]], with the reasons.
       ai: Drafts the narrative from the same records.
-      person: Edits the narrative and sends the brief.
-      builds: The status report, updated with flow metrics and leading indicators.
+      person: The head of product edits the narrative and sends the brief.
+      builds: The status report, updated with leading indicators of where work is stuck.
       replaces: Status assembled from each program lead's slides every Friday afternoon.
     - num: 6
       name: Quarterly portfolio
       when: Quarterly
       question: Which bets fit next quarter's capacity, and what are we cutting?
-      rules: Ranks candidates by impact and confidence over effort, and draws the capacity line.
+      rules: Ranks candidate projects by impact and confidence against effort, and draws the line where capacity runs out.
       ai: Drafts the case for the cut and the cheapest test for each risky assumption.
-      person: Moves the line where judgment says so, and approves the cut.
-      builds: Portfolio scoring, updated with ICE scoring and cost of delay.
+      person: The head of product moves the line where judgment says so, and approves the cut.
+      builds: Portfolio scoring, updated with impact, confidence, and effort scores and the cost of delay.
       replaces: A planning offsite where every project survived.
     - num: 7
       name: Experiment log
@@ -103,8 +105,8 @@ workflows:
       question: What did we set out to learn, and what did it change?
       rules: Refuses to start without a locked success criterion, or to change it afterwards.
       ai: Turns an assumption into a hypothesis and a measurable criterion.
-      person: Locks the criterion **before** the start, then calls the result.
-      builds: Design of experiments, updated with build-measure-learn.
+      person: The experiment owner locks the criterion **before** the start, then calls the result.
+      builds: Design of experiments, updated with the build, measure, learn loop.
       replaces: Results judged against a bar set afterwards.
 
 connect:

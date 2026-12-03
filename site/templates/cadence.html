@@ -8,6 +8,7 @@
 .cd-head .fict { font: 400 12.5px/1.5 var(--font-data); }
 
 
+#rhythm .rh-intro { margin: 0 0 20px; }
 .rgroups { display: grid; grid-template-columns: 4fr 3fr; gap: 20px; }
 .rg { margin: 0 0 8px; font: 500 11px/1.4 var(--font-data); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
 .rhythm { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-top: 2px solid var(--ink); }
@@ -88,6 +89,7 @@
 <section class="sec" id="rhythm">
   <div class="label">The rhythm<span>Seven workflows</span></div>
   <div>
+    {% if cd.rhythm_intro %}<p class="body rh-intro">{{ cd.rhythm_intro | rich }}</p>{% endif %}
     <div class="rgroups">
       {% for g in cd.rhythm %}
       <div class="rgroup" style="--n: {{ g["items"] | length }}">
