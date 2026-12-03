@@ -17,6 +17,14 @@ hero:
   headline: I build and lead the teams that take complex technology from concept to customers.
   emphasis: concept to customers
   sub: R&D and product development executive with 15+ years in life sciences, diagnostics, and materials.
+  # Hero proof panel: four tiles, the strongest public fact from each part of the career. mark picks the
+  # small drawing: team (2 filled of 25 dots), span (concept-to-beta bar), shrink (months to days),
+  # patents (one tick per patent grouped by family, counted from career.yaml, so big/label come from there).
+  tiles:
+    - {dim: Teams, big: "2 → 25", mark: team, label: "technical staff, most hired after the $40MM Series A", source: "NanoMosaic · 2019–2024"}
+    - {dim: Launch, big: "18 months", mark: span, label: "Tessie; beta partner became a paid customer", source: "NanoMosaic · 2019–2024"}
+    - {dim: Turnaround, big: "R&D 100", mark: shrink, label: "Atlas: reliability restored; patch cycles months to days", source: "Nirrin Technologies · 2025"}
+    - {dim: Invention, mark: patents, source: "Bio-Rad · E Ink · NanoMosaic · Illinois"}
 
 # Each body's first sentence shows on About; the rest opens under "More". Every sentence must
 # support its title.
@@ -30,7 +38,7 @@ capabilities:
       communication on technical strategy and contributed to the $40MM Series A. At Nirrin I led a
       seven-person mechanical, electrical, and software team and introduced the rapid prototyping, parallel
       workstreams, and program structure that shortened its development cycles.
-    proof: 2 to 25 technical staff · group leads developed from within · $40MM Series A · board and investor communication
+    proof: group leads developed from within · board and investor communication
   - title: Taking products to market
     body: >-
       I lead the teams that take products from concept to paying customers. At NanoMosaic I led the team
@@ -41,7 +49,7 @@ capabilities:
       costly safety-certification push until the design was stable, put the team on the engineering that
       restored reliable field performance, and brought manufacturing and supply chain in-house to lower
       production cost.
-    proof: Tessie, concept to beta in 18 months · beta partner to paid customer · Atlas, R&D 100 (2025)
+    proof: assay services program built to revenue · Atlas manufacturing and supply chain brought in-house
   - title: Deep technical foundation
     body: >-
       My base is materials chemistry, and I work fluently across optics, electronics, software, and assay
@@ -50,7 +58,7 @@ capabilities:
       team built and demonstrated, for rapid sampling and higher multiplexing from small sample volumes.
       The range runs from electrophoretic display materials at E Ink, to microfluidic surfaces and FRET dye
       systems at Bio-Rad, to Ulva-based bioplastics for carbon removal today.
-    proof: 14 issued patents · Ph.D., Materials Chemistry, UIUC
+    proof: Ph.D., Materials Chemistry, UIUC
   - title: Advisory
     body: >-
       For startups and investors: technical diligence on tools, diagnostics, and materials companies;

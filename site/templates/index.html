@@ -10,29 +10,32 @@
 .hero .sub { margin: 20px 0 0; max-width: 54ch; font-size: 17px; color: var(--muted); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 28px; font-size: 15px; }
 .cta .primary { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--beam); padding-bottom: 2px; font-weight: 500; }
-figure { margin: 0; }
-.fig svg { width: 100%; height: auto; display: block; }
-.fig figcaption { margin-top: 10px; font: 400 11.5px/1.4 var(--font-data); color: var(--muted); }
-.fig figcaption b { color: var(--ink); font-weight: 500; }
-.f-lbl { font: 500 9.5px var(--font-data); letter-spacing: .12em; fill: var(--ink); }
-.f-tag { font: 400 8px var(--font-data); letter-spacing: .14em; fill: var(--muted); }
-.f-box-t { font: 600 9.5px var(--font-data); letter-spacing: .16em; fill: var(--ink); }
-.f-axis { stroke: var(--rule); stroke-width: .75; stroke-dasharray: 10 3 2 3; fill: none; }
-.f-stop { stroke: var(--ink); stroke-width: 1.5; fill: none; }
-.f-in { stroke: var(--muted); stroke-width: .9; fill: none; }
-.f-ray { stroke: var(--beam); stroke-width: 1; fill: none; stroke-dasharray: 3 3; animation: flow 1.6s linear infinite; }
-.f-out { stroke: var(--beam); stroke-width: 2; fill: none; }
-.f-junc { fill: var(--surface); stroke: var(--ink); stroke-width: 1.1; }
-.f-sig { font: 500 15px var(--font-display); fill: var(--ink); }
-.f-arr { fill: var(--beam); }
-.f-focus { fill: var(--paper); stroke: var(--beam); stroke-width: 1.2; }
-.f-box { fill: var(--surface); stroke: var(--ink); stroke-width: .9; }
-.f-goal { fill: var(--surface); stroke: var(--beam); stroke-width: 2; }
-.f-bench { stroke: var(--muted); stroke-width: .75; fill: none; }
-.f-tick { stroke: var(--muted); stroke-width: .6; fill: none; }
-.f-sta { stroke: var(--beam); stroke-width: .9; fill: none; }
-@keyframes flow { to { stroke-dashoffset: -12; } }
-@media (prefers-reduced-motion: reduce) { .f-ray { animation: none; } }
+/* hero proof panel: four outcome tiles, each with a small drawn mark */
+.proof { margin: 0; background: var(--surface); border: 1px solid var(--rule); padding: 22px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
+.pt { border-top: 2px solid var(--ink); padding-top: 10px; }
+.pt .dim { font: 500 10.5px var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pt .big { font: 500 32px/1.1 var(--font-display); margin-top: 4px; }
+.pt .lb { font-size: 13.5px; line-height: 1.4; color: var(--ink); margin-top: 8px; }
+.pt .src { font: 400 11px/1.4 var(--font-data); color: var(--muted); margin-top: 4px; }
+.pm { height: 26px; margin-top: 8px; display: flex; align-items: center; }
+.pm-team { display: grid; grid-template-columns: repeat(13, 8px); gap: 3px 4px; height: auto; }
+.pm-team i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--beam); }
+.pm-team i.on { background: var(--ink); border-color: var(--ink); }
+.pm-span { gap: 6px; font: 400 11px var(--font-data); color: var(--muted); }
+.pm-span b { flex: 1; height: 8px; background: var(--beam); border-radius: 1px; }
+.pm-shrink { display: grid; gap: 4px; align-content: center; font: 400 10.5px var(--font-data); color: var(--muted); }
+.pm-shrink div { display: flex; align-items: center; gap: 6px; }
+.pm-shrink b { height: 6px; background: var(--beam); border-radius: 1px; }
+.pm-pat { gap: 7px; }
+.pm-pat span { display: flex; gap: 2px; }
+.pm-pat i { width: 3px; height: 16px; background: var(--beam); }
+.pt .src span { white-space: nowrap; }
+@media (max-width: 480px) {
+  .proof { padding: 18px 16px; gap: 20px 18px; }
+  .pt .big { font-size: clamp(22px, 7vw, 28px); white-space: nowrap; }
+  .pm-team { grid-template-columns: repeat(13, 6px); gap: 3px; }
+  .pm-team i { width: 6px; height: 6px; }
+}
 
 .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
 .cap { border-top: 2px solid var(--ink); padding-top: 14px; }
@@ -116,36 +119,22 @@ figure { margin: 0; }
       <a href="{{ career.linkedin }}">LinkedIn</a>
     </div>
   </div>
-  <figure class="fig">
-    <svg viewBox="0 56 480 204" role="img" aria-labelledby="fig1">
-      <title id="fig1">Chemistry, hardware, and software converge through one team into a product, which launches to market and delivers customer and business outcomes.</title>
-      <defs><marker id="f-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="f-arr" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
-      {% for lbl in ["CHEMISTRY", "HARDWARE", "SOFTWARE"] %}{% set y = 84 + loop.index0 * 56 %}
-      <text class="f-lbl" x="84" y="{{ y + 3.5 }}" text-anchor="end">{{ lbl }}</text>
-      <path class="f-stop" d="M92 {{ y - 5 }} V{{ y + 5 }}"/>
-      <path class="f-ray" d="M92 {{ y }} L163 140"/>
-      {% endfor %}
-      <circle class="f-junc" cx="178" cy="140" r="15"/>
-      <text class="f-sig" x="178" y="146" text-anchor="middle">Σ</text>
-      <text class="f-tag" x="178" y="172" text-anchor="middle">ONE TEAM</text>
-      <path class="f-out" d="M193 140 H222"/>
-      <rect class="f-box" x="222" y="114" width="76" height="52" rx="1.5"/>
-      <text class="f-box-t" x="260" y="138" text-anchor="middle">PRODUCT</text>
-      <text class="f-tag" x="260" y="153" text-anchor="middle">ONE SYSTEM</text>
-      <path class="f-out" d="M298 140 H352" marker-end="url(#f-arrow)"/>
-      <text class="f-tag" x="324" y="130" text-anchor="middle">LAUNCH</text>
-      <rect class="f-goal" x="354" y="104" width="112" height="72" rx="1.5"/>
-      <text class="f-box-t" x="410" y="134" text-anchor="middle">OUTCOME</text>
-      <text class="f-tag" x="410" y="150" text-anchor="middle">CUSTOMERS</text>
-      <text class="f-tag" x="410" y="162" text-anchor="middle">REVENUE · GROWTH</text>
-      <path class="f-bench" d="M14 232 H470"/>
-      {% for x in range(20, 471, 10) %}<path class="f-tick" d="M{{ x }} 232 V{{ 228 if x % 50 else 224 }}"/>{% endfor %}
-      {% for x, t in [(92, "DISCIPLINES"), (178, "LEADERSHIP"), (260, "PRODUCT"), (410, "MARKET")] %}
-      <path class="f-sta" d="M{{ x }} 220 V238"/><text class="f-tag" x="{{ x }}" y="252" text-anchor="middle">{{ t }}</text>
-      {% endfor %}
-    </svg>
-    <figcaption><b>Fig. 1</b>  Three disciplines, one team, one product in the market.</figcaption>
-  </figure>
+  {% set fams = career.patents.families %}{% set npat = fams | map(attribute="patents") | map("length") | sum %}
+  <div class="proof" aria-label="Track record">
+    {% for t in site.hero.tiles %}
+    <div class="pt">
+      <div class="dim">{{ t.dim }}</div>
+      <div class="big">{{ npat if t.mark == "patents" else t.big }}</div>
+      {% if t.mark == "team" %}<div class="pm pm-team" aria-hidden="true">{% for i in range(25) %}<i{% if i < 2 %} class="on"{% endif %}></i>{% endfor %}</div>
+      {% elif t.mark == "span" %}<div class="pm pm-span" aria-hidden="true">concept<b></b>beta</div>
+      {% elif t.mark == "shrink" %}<div class="pm pm-shrink" aria-hidden="true"><div><b style="width:70%"></b>months</div><div><b style="width:8%"></b>days</div></div>
+      {% elif t.mark == "patents" %}<div class="pm pm-pat" aria-hidden="true">{% for f in fams %}<span>{% for p in f.patents %}<i></i>{% endfor %}</span>{% endfor %}</div>
+      {% endif %}
+      <div class="lb">{{ "issued US patents in %d families" % fams | length if t.mark == "patents" else t.label }}</div>
+      <div class="src">{% for part in t.source.split(" · ") %}<span>{{ part }}</span>{{ " · " if not loop.last }}{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
 </section>
 
 <section class="sec">
