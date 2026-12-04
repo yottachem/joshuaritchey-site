@@ -78,7 +78,7 @@ data_tools:
   # Newest first within a group. Each item needs a group id from the list below.
   groups:
     - id: executive
-      name: Funding and grants
+      name: Funding and diligence
     - id: trackers
       name: Market trackers
     - id: references
@@ -86,6 +86,11 @@ data_tools:
     - id: economy
       name: Economics and energy
   items:
+    - name: Technical Due Diligence Scorecard
+      group: executive
+      body: Weakest-link diligence for early hardware, instrument, diagnostics, and materials companies. Seven dimensions scored on TRL, MRL, and published rubrics, checked against stage minimums, with a one-page memo for investors, founders, or acquirers, plus a request list, red flags, and a patent check. Deal data stays in the browser.
+      site: https://yottachem.github.io/tech-diligence/
+      code: https://github.com/yottachem/tech-diligence
     - name: Non-Dilutive Funding Map
       group: executive
       body: Federal and state grant and contract programs for deep tech companies, graded on sourced award size, published success rate, and time to cash, plus a picker that turns a company profile into an 18-month application roadmap. Updated weekly.
