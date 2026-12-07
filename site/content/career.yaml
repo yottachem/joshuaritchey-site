@@ -93,10 +93,11 @@ roles:
 recognition:
   intro: Recognition earned by products and teams I led or helped build.
   items:
-    - {product: Atlas, org: Nirrin Technologies, award: "R&D 100 Award, Analytical Test", year: 2025}
-    - {product: AAV capsid characterization platform, org: NanoMosaic, award: FDA CBER Advanced Manufacturing Technology designation, year: null}
-    - {product: Tessie, org: NanoMosaic, award: "NEVY Award, Emerging MedTech", year: 2022}
+    # Newest first. AMT designation year from NanoMosaic's release (PR Newswire, Jan 29, 2026).
     - {product: Nonlinear CDR, org: null, award: CleanTech Open cohort, year: 2026}
+    - {product: AAV capsid characterization platform, org: NanoMosaic, award: FDA CBER Advanced Manufacturing Technology designation, year: 2026}
+    - {product: Atlas, org: Nirrin Technologies, award: "R&D 100 Award, Analytical Test", year: 2025}
+    - {product: Tessie, org: NanoMosaic, award: "NEVY Award, Emerging MedTech", year: 2022}
 
 patents:
   summary: 14 issued US patents across 7 families, spanning biosensing, microfluidics, electrophoretic systems, and advanced materials.
