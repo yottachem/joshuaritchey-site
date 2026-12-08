@@ -1,6 +1,6 @@
 # Copy for ai.html: how Josh puts AI to work in an R&D organization.
 # The worked example condenses the Operating Cadence thread (fictional Quillfield Diagnostics);
-# its numbers match the demo records (src/cadence/content/thread.yaml in ~/code/operating-cadence).
+# its numbers match the demo records (src/cadence/content/thread.yaml in ~/code/cadence).
 # Copy may use **bold** for emphasis and [[amber]]-style status chips (STATUS in build.py).
 
 title: Rules decide. AI drafts. A person approves.

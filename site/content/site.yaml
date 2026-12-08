@@ -15,18 +15,21 @@ analytics_token: "ecb70e49877b40a994bffaa47dbc9de8"
 
 hero:
   headline: I build and lead the teams that take complex technology from concept to customers.
-  emphasis: concept to customers
   sub: R&D and product development executive with 15+ years in life sciences, diagnostics, and materials.
   # Hero proof panel: four tiles, the strongest public fact from each part of the career. mark picks the
   # small drawing: team (2 filled of 25 dots), span (concept-to-beta bar), shrink (months to days),
   # patents (one tick per patent grouped by family, counted from career.yaml, so big/label come from there).
   tiles:
     - {dim: Teams, big: "2 → 25", mark: team, label: "technical staff, most hired after the $40MM Series A", source: "NanoMosaic · 2019–2024"}
-    - {dim: Speed, big: "18 months", mark: span, label: "Tessie; beta partner became a paid customer", source: "NanoMosaic · 2019–2024"}
-    - {dim: Turnaround, big: "Days", mark: shrink, label: "Atlas software patch cycles, down from months; field reliability restored", source: "Nirrin Technologies · 2025"}
+    - {dim: Speed, big: "18 months", mark: span, label: "Tessie, concept to beta; the beta partner became a paid customer", source: "NanoMosaic · 2019–2024"}
+    - {dim: Turnaround, big: "Days", mark: shrink, label: "Atlas software patch cycles cut from months to days; field reliability restored", source: "Nirrin Technologies · 2025"}
     - {dim: Invention, mark: patents, source: "Bio-Rad · E Ink · NanoMosaic · Illinois"}
 
-# Each body's first sentence shows on About; the rest opens under "More". Every sentence must
+# Career timeline row open on load (company_short).
+career_open: NanoMosaic
+
+# The first capability is the full-width lead card. Each body's first sentence shows on About;
+# the rest opens under "More". Every sentence must
 # support its title.
 capabilities:
   - title: Building and leading technical organizations
@@ -53,6 +56,14 @@ capabilities:
       parallel workstreams, and CI/CD that cut software patch cycles from months to days. I brought
       manufacturing and supply chain in-house to lower production cost.
     proof: software patch cycles months to days · manufacturing and supply chain brought in-house
+  - title: Advisory
+    body: >-
+      For startups and investors: technical diligence on tools, diagnostics, and materials companies;
+      restarting a stalled instrument or consumable program; scale-up strategy; materials formulation; and
+      practical AI tooling for small R&D teams. I have offered this work through JAR Consulting since 2019.
+      At Nonlinear CDR I took the founder's plan to build growth tanks from the company's own bioplastic,
+      tested it against the engineering constraints, and defined the technical path to scale.
+    proof: Technical Advisor, Nonlinear CDR · technical diligence for financing and M&A at NanoMosaic
   - title: Deep technical foundation
     body: >-
       My base is materials chemistry, and I work fluently across optics, spectroscopy, electronics,
@@ -63,14 +74,6 @@ capabilities:
       protein quantitation at NanoMosaic, and NIR spectroscopy at Nirrin, to Ulva-based bioplastics for
       carbon removal today.
     proof: 14 issued US patents · Ph.D., Materials Chemistry, UIUC
-  - title: Advisory
-    body: >-
-      For startups and investors: technical diligence on tools, diagnostics, and materials companies;
-      restarting a stalled instrument or consumable program; scale-up strategy; materials formulation; and
-      practical AI tooling for small R&D teams. I have offered this work through JAR Consulting since 2019.
-      At Nonlinear CDR I took the founder's plan to build growth tanks from the company's own bioplastic,
-      tested it against the engineering constraints, and defined the technical path to scale.
-    proof: Technical Advisor, Nonlinear CDR · technical diligence for financing and M&A at NanoMosaic
 
 data_tools:
   intro: Side projects built with Python and AI coding tools. Code and data are public.
@@ -88,6 +91,7 @@ data_tools:
   items:
     - name: Technical Due Diligence Scorecard
       group: executive
+      featured: true
       body: Weakest-link diligence for early hardware, instrument, diagnostics, and materials companies. Seven dimensions scored on TRL, MRL, and published rubrics, checked against stage minimums, with a one-page memo for investors, founders, or acquirers, plus a request list, red flags, and a patent check. Deal data stays in the browser.
       site: https://yottachem.github.io/tech-diligence/
       code: https://github.com/yottachem/tech-diligence
@@ -98,7 +102,6 @@ data_tools:
       code: https://github.com/yottachem/funding-map
     - name: AM Process Atlas
       group: references
-      featured: true
       body: When to use each of 39 additive manufacturing processes, rated on a published rubric with sourced price and size bands, plus a process picker, materials explorer, cost calculator, and practitioner notes.
       site: https://yottachem.github.io/am-process-atlas/
       code: https://github.com/yottachem/am-process-atlas

@@ -24,10 +24,10 @@
 .proof { position: relative; z-index: 2; margin: -96px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .proof + .sec { padding-top: 76px; }
 .pt { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
-.pt .dim { font: 700 11px var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.pt .dim { font: 600 13px var(--font-body); color: var(--accent); }
 .pt .big { font: 800 34px/1.05 var(--font-display); letter-spacing: -.03em; margin-top: 4px; }
 .pt .lb { font-size: 13.5px; line-height: 1.4; color: var(--muted); margin-top: 8px; }
-.pt .src { font: 400 11px/1.4 var(--font-data); color: var(--muted); margin-top: 4px; }
+.pt .src { font: 400 12px/1.4 var(--font-body); color: var(--muted); margin-top: 6px; }
 .pt .src span { white-space: nowrap; }
 .pm { height: 26px; margin-top: 8px; display: flex; align-items: center; }
 .pm-team { display: grid; grid-template-columns: repeat(13, 8px); gap: 3px 4px; height: auto; }
@@ -44,19 +44,28 @@
 
 /* capabilities as cards */
 .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.cap:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .cap { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; }
 .cap h3 { font-size: 19px; }
 .cap p { margin: 10px 0 12px; }
-.cap .mono { font: 600 12.5px/1.5 var(--font-body); letter-spacing: 0; color: var(--accent); }
+/* the first card leads: full width, a step larger */
+.cap.lead { grid-column: 1 / -1; padding: 30px 32px; }
+.cap.lead h3 { font-size: 24px; }
+.cap.lead p { font-size: 17px; max-width: 68ch; }
+/* proof: one line per fact, neutral text under a rule, so the heading is the only accent */
+.pf { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; font: 500 14px/1.45 var(--font-body); color: #c4d0e2; }
+.cap.lead .pf { grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 28px; }
+.pf li { display: flex; gap: 10px; align-items: baseline; }
+.pf li::before { content: ""; flex: none; width: 5px; height: 5px; background: var(--beam); transform: translateY(-2px); }
 
 /* career timeline: one row per role on a year grid; tap a row for title and focus */
-.tl { --lab: 190px; --yr: 84px; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 8px 24px 16px; }
+.tl { --lab: 260px; --yr: 84px; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 8px 24px 16px; }
 .tl-row { border-bottom: 1px solid var(--rule); }
 .tl-row:last-of-type { border-bottom: 0; }
 .tl-row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--yr); gap: 6px 18px; align-items: center; padding-block: 12px; }
 .tl-row summary::-webkit-details-marker { display: none; }
 .tl-co { font: 600 16px/1.3 var(--font-display); }
+.tl-lab { display: grid; gap: 1px; }
+.tl-ti { padding-left: 16px; font-size: 14px; line-height: 1.35; color: var(--muted); }
 .tl-co::before { content: "+"; display: inline-block; width: 16px; font: 500 13px var(--font-data); color: var(--muted); }
 .tl-row[open] .tl-co::before { content: "\2212"; color: var(--accent); }
 .tl-bar { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); height: 12px; position: relative; }
@@ -75,7 +84,8 @@
 @media (prefers-reduced-motion: reduce) { .tl-seg { transition: none; } }
 
 .more-d { margin: -4px 0 12px; }
-.more-d summary { cursor: pointer; font: 600 13px var(--font-body); color: var(--accent); list-style: none; }
+.more-d summary { cursor: pointer; font: 600 13px var(--font-body); color: var(--muted); list-style: none; }
+.more-d summary:hover { color: var(--ink); }
 .more-d summary::-webkit-details-marker { display: none; }
 .more-d summary::after { content: " +"; }
 .more-d[open] summary { display: none; }
@@ -92,7 +102,13 @@
 
 .tools-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
 .tools-intro { margin: 0; color: var(--muted); max-width: 62ch; }
-.tools-all { font: 500 14px var(--font-data); white-space: nowrap; }
+.tools-all { font: 600 14px var(--font-body); white-space: nowrap; }
+.tools.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* featured tool cards: first sentence, the rest under More (tools.html keeps the full text) */
+.tool .tb { flex: 1; }
+.tool .tb p { flex: none; }
+.tool .more-d { margin: -2px 0 12px; }
+.tool .more-d p { margin: 0; font-size: 15px; color: var(--muted); }
 .tk { color: inherit; text-decoration: none; }
 .tk:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 
@@ -114,6 +130,8 @@
 @media (max-width: 760px) {
   .cta-ai { display: none; } /* nav already shows AI at work on phones */
   .caps, .rec { grid-template-columns: minmax(0, 1fr); }
+  .cap.lead { padding: 24px; }
+  .cap.lead .pf { grid-template-columns: minmax(0, 1fr); }
   .tl { padding-inline: 16px; }
   .tl-row summary { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
   .tl-row summary .tl-bar { grid-column: 1 / -1; grid-row: 2; }
@@ -121,6 +139,7 @@
   .tl-axis { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .tl-axis > span:not(.tl-bar) { display: none; }
 }
+@media (max-width: 560px) { .tools.two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) {
   .proof { gap: 10px; }
   .pt { padding: 14px; }
@@ -170,11 +189,11 @@
   <div class="label">What I do</div>
   <div class="caps">
     {% for c in site.capabilities %}
-    <div class="cap">
+    <div class="cap{% if loop.first %} lead{% endif %}">
       <h3>{{ c.title }}</h3>
       <p>{{ c.body | lead }}</p>
       {% if c.body | rest %}<details class="more-d"><summary>More</summary><p>{{ c.body | rest }}</p></details>{% endif %}
-      <div class="mono">{{ c.proof }}</div>
+      <ul class="pf">{% for p in c.proof.split(" · ") %}<li>{{ p }}</li>{% endfor %}</ul>
     </div>
     {% endfor %}
   </div>
@@ -185,9 +204,9 @@
   <div>
     <div class="tl" style="--cols: {{ tl.cols }}">
       {% for row in tl.rows %}{% set r = row.role %}
-      <details class="tl-row"{% if loop.first %} open{% endif %}>
+      <details class="tl-row"{% if r.company_short == site.career_open %} open{% endif %}>
         <summary>
-          <span class="tl-co">{{ r.company_short }}</span>
+          <span class="tl-lab"><span class="tl-co">{{ r.company_short }}</span><span class="tl-ti">{{ row.segs[-1].title }}</span></span>
           <span class="tl-bar" aria-hidden="true">
             {% for t in tl.ticks %}<i class="tl-grid" style="grid-column: {{ t.col }}"></i>{% endfor %}
             {% for sg in row.segs %}<b class="tl-seg" style="grid-column: {{ sg.c0 }} / {{ sg.c1 }}"></b>{% endfor %}
@@ -195,7 +214,7 @@
           <span class="tl-yrs">{{ r.years }}</span>
         </summary>
         <div class="tl-detail">
-          <span class="ro">{% for sg in row.segs | reverse %}{{ sg.title }}{% if row.segs | length > 1 %} <span class="tl-ty">{{ sg.years }}</span>{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</span>
+          {% if row.segs | length > 1 %}<span class="ro">{% for sg in row.segs | reverse %}{{ sg.title }}{% if row.segs | length > 1 %} <span class="tl-ty">{{ sg.years }}</span>{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</span>{% endif %}
           <span class="dom">{{ r.domain }}</span>
         </div>
       </details>
@@ -224,7 +243,7 @@
     <div class="tools-head">
       <p class="tools-intro">{{ site.ai_at_work.intro }}</p>
     </div>
-    <ul class="tools">
+    <ul class="tools two">
       {% for p in site.ai_at_work.pages %}
       <li class="tool">
         <h3><a class="tk" href="{{ p.href }}">{{ p.name }}</a></h3>
@@ -241,13 +260,14 @@
   <div>
     <div class="tools-head">
       <p class="tools-intro">{{ site.data_tools.intro }}</p>
-      <a class="tools-all" href="tools.html">All {{ site.data_tools["items"] | length }} tools by category &rarr;</a>
+      <a class="tools-all" href="tools.html">All {{ site.data_tools["items"] | length }} tools by category</a>
     </div>
     <ul class="tools">
       {% for t in featured_tools %}
       <li class="tool">
         <h3>{{ t.name }}</h3>
-        <p>{{ t.body }}</p>
+        <div class="tb"><p>{{ t.body | lead }}</p>
+        {% if t.body | rest %}<details class="more-d"><summary>More</summary><p>{{ t.body | rest }}</p></details>{% endif %}</div>
         <div class="links">{% if t.site %}<a href="{{ t.site }}">Site</a>{% endif %}<a href="{{ t.code }}">Code</a></div>
       </li>
       {% endfor %}
