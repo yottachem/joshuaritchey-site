@@ -67,7 +67,7 @@ capabilities:
 
 # The instrument on the About page. parts run top to bottom in the order the layers stack in the picture.
 foundation:
-  title: Deep technical foundation
+  title: Leading every layer of the product
   body: >-
     My base is materials chemistry, and I work fluently across optics, spectroscopy, electronics,
     software, and assay biology. As CTO at NanoMosaic I set the next-generation sensing architecture,
@@ -84,7 +84,7 @@ foundation:
     - name: Optics and sensing
       text: "Led development of three optical sensing platforms: LSPR at Exosome Diagnostics, photonics at NanoMosaic, and scanning-laser NIR at Nirrin."
     - name: Electronics and software
-      text: Led the mechanical, electrical, and software team at Nirrin.
+      text: Led software and informatics at NanoMosaic, and mechanical, electrical, and software engineering at Nirrin.
   figure_alt: >-
     Illustration of a generic benchtop instrument opened into four layers: housing, a small clear microfluidic
     cartridge, optics, and a circuit board

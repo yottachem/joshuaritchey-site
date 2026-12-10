@@ -59,12 +59,12 @@
 .pf li { display: flex; gap: 10px; align-items: baseline; }
 .pf li::before { content: ""; flex: none; width: 5px; height: 5px; background: var(--beam); transform: translateY(-2px); }
 
-/* Deep technical foundation: the instrument opens as it scrolls into view. --p runs 0 (closed) to 1 (open).
+/* Leading every layer of the product: the instrument opens as it scrolls into view. --p runs 0 (closed) to 1 (open).
    Each layer moves from --y0 (% of its height) and scale --s0 to its place in the open picture at full size.
    The cartridge starts much smaller than the rest because the real part is small.
    Without JavaScript or with reduced motion it stays open with every label showing. */
 .deep { --p: 1; }
-.deep > .label { padding-bottom: 10px; }
+.deep > .label { padding-bottom: 10px; text-wrap: balance; }
 .deep-lead { margin: 0 0 6px; font-size: 18px; max-width: 64ch; color: #c4d0e2; }
 .deep .more-d { margin: 0 0 12px; }
 .deep .more-d p { max-width: 78ch; }
