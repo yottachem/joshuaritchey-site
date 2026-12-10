@@ -64,16 +64,31 @@ capabilities:
       At Nonlinear CDR I took the founder's plan to build growth tanks from the company's own bioplastic,
       tested it against the engineering constraints, and defined the technical path to scale.
     proof: Technical Advisor, Nonlinear CDR · technical diligence for financing and M&A at NanoMosaic
-  - title: Deep technical foundation
-    body: >-
-      My base is materials chemistry, and I work fluently across optics, spectroscopy, electronics,
-      software, and assay biology. As CTO at NanoMosaic I set the next-generation sensing architecture,
-      moving sensing to a new substrate that the team built and demonstrated, for rapid sampling and higher
-      multiplexing from small sample volumes. The range runs from display materials at E Ink and
-      microfluidic surfaces and FRET dyes at Bio-Rad, through LSPR sensing at Exosome Diagnostics, photonic
-      protein quantitation at NanoMosaic, and NIR spectroscopy at Nirrin, to Ulva-based bioplastics for
-      carbon removal today.
-    proof: 14 issued US patents · Ph.D., Materials Chemistry, UIUC
+
+# The instrument on the About page. parts run top to bottom in the order the layers stack in the picture.
+foundation:
+  title: Deep technical foundation
+  body: >-
+    My base is materials chemistry, and I work fluently across optics, spectroscopy, electronics,
+    software, and assay biology. As CTO at NanoMosaic I set the next-generation sensing architecture,
+    moving sensing to a new substrate that the team built and demonstrated, for rapid sampling and higher
+    multiplexing from small sample volumes. The range runs from display materials at E Ink and
+    microfluidic surfaces and FRET dyes at Bio-Rad, through LSPR sensing at Exosome Diagnostics, photonic
+    protein quantitation at NanoMosaic, and NIR spectroscopy at Nirrin, to Ulva-based bioplastics for
+    carbon removal today.
+  parts:
+    - name: Product and manufacturing
+      text: "Built the path from concept to production: in-house sensor fabrication at NanoMosaic, continuous engineering and supply chain at Nirrin."
+    - name: Materials and consumables
+      text: Patented materials and surface chemistry for E Ink displays and Bio-Rad microfluidics, then built a consumables program from zero at NanoMosaic.
+    - name: Optics and sensing
+      text: "Led development of three optical sensing platforms: LSPR at Exosome Diagnostics, photonics at NanoMosaic, and scanning-laser NIR at Nirrin."
+    - name: Electronics and software
+      text: Led the mechanical, electrical, and software team at Nirrin.
+  figure_alt: >-
+    Illustration of a generic benchtop instrument opened into four layers: housing, a small clear microfluidic
+    cartridge, optics, and a circuit board
+  figure_note: AI-assisted illustration of a generic instrument, not a real product.
 
 data_tools:
   intro: Side projects built with Python and AI coding tools. Code and data are public.
