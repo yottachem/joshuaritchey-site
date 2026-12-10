@@ -9,7 +9,7 @@ Personal site for Joshua A. Ritchey, Ph.D. Static pages built from YAML content 
 | `site/content/career.yaml` | Public CV facts: roles, years, highlights, recognition, patents, publications, education |
 | `site/content/site.yaml` | Page copy (hero, capabilities, data tools, contact) and settings (analytics token) |
 | `site/templates/` | `base.html` (shared head, nav, footer, theme tokens), `index.html` (About), `cv.html` (public CV) |
-| `site/static/` | Headshot and favicon |
+| `site/static/` | Headshot, favicon, and one link preview card per page in `cards/` (1200x630, named for the page) |
 | `site/build.py` | Renders `site/dist/` with pages, sitemap.xml, robots.txt |
 
 ## Build locally

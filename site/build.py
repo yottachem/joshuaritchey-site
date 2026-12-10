@@ -122,16 +122,21 @@ def main():
     featured, groups = tools(site)
     common = dict(career=career, site=site, tl=timeline(career["roles"]), person_ld=person_ld(career, site), featured_tools=featured, tool_groups=groups)
     pages = {
-        "index": dict(page_title=f'{career["short_name"]} · R&D and product development', canonical="",
+        "index": dict(card_alt="Josh Ritchey. Complex technology, from concept to customers.",
+                      page_title=f'{career["short_name"]} · R&D and product development', canonical="",
                       page_description=site["description"], hero_headline=headline),
-        "cv": dict(page_title=f'CV · {career["short_name"]}', canonical="cv.html",
+        "cv": dict(card_alt="Career timeline by field, 2010 to now: displays, microfluidics, exosomes, proteins, spectroscopy, diligence, bioplastics.",
+                   page_title=f'CV · {career["short_name"]}', canonical="cv.html",
                    page_description=f'Public CV of {career["name"]}: experience, recognition, patents, publications, education.'),
-        "tools": dict(page_title=f'Data tools · {career["short_name"]}', canonical="tools.html",
+        "tools": dict(card_alt="Data tools, with a chart from the Life Science Tools Tracker.",
+                      page_title=f'Data tools · {career["short_name"]}', canonical="tools.html",
                       page_description=f'Data tools by {career["name"]}: market trackers, technical references, and economics, with public code and data.'),
-        "ai": dict(page_title=f'AI at work · {career["short_name"]}', canonical="ai.html",
+        "ai": dict(card_alt="Rules decide, AI drafts, a person approves",
+                   page_title=f'AI at work · {career["short_name"]}', canonical="ai.html",
                    page_description=f'How {career["name"]} puts AI to work in R&D leadership: rules decide, AI drafts, a person approves.',
                    ai=site["ai"], lane_names={l["id"]: l["chip"] for l in site["ai"]["lanes"]["items"]}),
-        "cadence": dict(page_title=f'Operating Cadence · {career["short_name"]}', canonical="cadence.html",
+        "cadence": dict(card_alt="Seven leadership workflows, each with three steps: rules, AI, person.",
+                        page_title=f'Operating Cadence · {career["short_name"]}', canonical="cadence.html",
                         page_description="Operating Cadence: seven leadership workflows for a small product team, where rules decide, AI drafts, and a person approves.",
                         cd=site["cadence"]),
     }
@@ -139,6 +144,8 @@ def main():
         shutil.rmtree(DIST)
     DIST.mkdir()
     for name, ctx in pages.items():
+        if not (STATIC / "cards" / f"{name}.jpg").exists():
+            raise SystemExit(f"no link preview card for {name}: add site/static/cards/{name}.jpg (1200x630)")
         out = env.get_template(f"{name}.html").render(page=name, **common, **ctx)
         (DIST / f"{name}.html").write_text(out)
     shutil.copytree(STATIC, DIST / "static")
